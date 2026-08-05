@@ -1,0 +1,126 @@
+:host {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.resumen__titulo {
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  max-inline-size: 18ch;
+}
+
+.metricas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 1.5rem 0 0;
+}
+
+.metricas dt {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+}
+
+.metricas dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.seccion__titulo {
+  font-size: 1.15rem;
+  margin-block-end: 0.9rem;
+}
+
+.alta__campos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.alta__campos label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+}
+
+.alta__paginas {
+  flex: 0 1 7rem;
+}
+
+.alta__campos span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+.alta__campos input {
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  padding: 0.5rem 0.6rem;
+}
+
+.boton {
+  background: var(--tinta);
+  color: var(--lienzo-alto);
+  border: none;
+  border-radius: var(--radio);
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--pino);
+}
+
+.lista__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.filtros {
+  display: flex;
+  gap: 0.4rem;
+  margin-block-end: 0.9rem;
+}
+
+.filtro {
+  background: none;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+
+.filtro--activo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--lienzo-alto);
+}
+
+.lista {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.vacio {
+  border: 1px dashed var(--linea);
+  border-radius: var(--radio);
+  padding: 2rem;
+  text-align: center;
+  color: var(--tinta-suave);
+}

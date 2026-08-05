@@ -1,0 +1,22 @@
+<header class="cabecera">
+  <a class="marca" routerLink="/">
+    <span class="marca__signo" aria-hidden="true">§</span>
+    <span class="marca__nombre">Registro de lecturas</span>
+  </a>
+
+  <nav class="menu" aria-label="Secciones">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">
+      Lecturas
+    </a>
+    <a routerLink="/acerca" routerLinkActive="activo">Acerca</a>
+  </nav>
+</header>
+
+<main class="contenido">
+  <router-outlet />
+</main>
+
+<footer class="pie">
+  <span>{{ anio }} · Proyecto de ejemplo en Angular</span>
+  <a href="https://angular.dev" target="_blank" rel="noopener">angular.dev</a>
+</footer>

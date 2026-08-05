@@ -1,0 +1,70 @@
+<section class="resumen">
+  <h1 class="resumen__titulo">Lo que estoy leyendo</h1>
+  <dl class="metricas">
+    <div>
+      <dt>Libros</dt>
+      <dd>{{ total() }}</dd>
+    </div>
+    <div>
+      <dt>Terminados</dt>
+      <dd>{{ terminados() }}</dd>
+    </div>
+    <div>
+      <dt>Páginas leídas</dt>
+      <dd>{{ paginasLeidas() }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="alta" aria-labelledby="alta-titulo">
+  <h2 id="alta-titulo" class="seccion__titulo">Añadir un libro</h2>
+  <div class="alta__campos">
+    <label>
+      <span>Título</span>
+      <input name="titulo" [(ngModel)]="titulo" placeholder="Rayuela" />
+    </label>
+    <label>
+      <span>Autor</span>
+      <input name="autor" [(ngModel)]="autor" placeholder="Julio Cortázar" />
+    </label>
+    <label class="alta__paginas">
+      <span>Páginas</span>
+      <input name="paginas" type="number" min="1" [(ngModel)]="paginas" placeholder="600" />
+    </label>
+    <button type="button" class="boton" (click)="guardar()">Añadir libro</button>
+  </div>
+</section>
+
+<section aria-labelledby="lista-titulo">
+  <div class="lista__cabecera">
+    <h2 id="lista-titulo" class="seccion__titulo">Mi lista</h2>
+    <div class="filtros" role="group" aria-label="Filtrar por estado">
+      @for (opcion of filtros; track opcion) {
+        <button
+          type="button"
+          class="filtro"
+          [class.filtro--activo]="filtro() === opcion"
+          [attr.aria-pressed]="filtro() === opcion"
+          (click)="filtro.set(opcion)"
+        >
+          {{ etiquetasFiltro[opcion] }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (libros().length) {
+    <div class="lista">
+      @for (libro of libros(); track libro.id) {
+        <app-tarjeta-libro
+          [libro]="libro"
+          (estadoCambiado)="cambiarEstado(libro.id, $event)"
+          (progresoCambiado)="registrarProgreso(libro.id, $event)"
+          (eliminado)="eliminar(libro.id)"
+        />
+      }
+    </div>
+  } @else {
+    <p class="vacio">Aquí no hay nada todavía. Añade un libro con el formulario de arriba.</p>
+  }
+</section>

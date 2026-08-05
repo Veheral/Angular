@@ -1,0 +1,45 @@
+<article class="tarjeta" [class.tarjeta--terminado]="libro().estado === 'terminado'">
+  <div class="tarjeta__encabezado">
+    <div>
+      <h3 class="tarjeta__titulo">{{ libro().titulo }}</h3>
+      <p class="tarjeta__autor">{{ libro().autor }}</p>
+    </div>
+    <span class="insignia insignia--{{ libro().estado }}">
+      {{ etiquetas[libro().estado] }}
+    </span>
+  </div>
+
+  <div class="progreso" role="group" [attr.aria-label]="'Progreso de ' + libro().titulo">
+    <div class="progreso__barra">
+      <span class="progreso__relleno" [style.inline-size.%]="porcentaje()"></span>
+    </div>
+    <span class="progreso__cifra">{{ porcentaje() }}%</span>
+  </div>
+
+  <div class="controles">
+    <label class="campo">
+      <span class="campo__etiqueta">Página</span>
+      <input
+        type="number"
+        min="0"
+        [max]="libro().paginas"
+        [value]="libro().paginasLeidas"
+        (change)="alCambiarProgreso($any($event.target).value)"
+      />
+      <span class="campo__sufijo">de {{ libro().paginas }}</span>
+    </label>
+
+    <label class="campo">
+      <span class="campo__etiqueta">Estado</span>
+      <select [value]="libro().estado" (change)="alCambiarEstado($any($event.target).value)">
+        @for (estado of estados; track estado) {
+          <option [value]="estado">{{ etiquetas[estado] }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="button" class="quitar" (click)="eliminado.emit()">
+      Quitar de la lista
+    </button>
+  </div>
+</article>
